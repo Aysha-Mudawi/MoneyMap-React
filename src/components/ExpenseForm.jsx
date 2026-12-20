@@ -1,5 +1,14 @@
 import { useState } from "react";
 
+const categories = [
+  "Food",
+  "Transportation",
+  "Entertainment",
+  "Bill",
+  "Shopping",
+  "Other",
+];
+
 function ExpenseForm({ onAddExpense }) {
   const [expenseName, setExpenseName] = useState("");
   const [expenseAmount, setExpenseAmount] = useState("");
@@ -55,9 +64,9 @@ function ExpenseForm({ onAddExpense }) {
           />
         </div>
       </div>
-
       <div className="expense-category">
         <label htmlFor="expense-category">Category</label>
+
         <select
           id="expense-category"
           name="expense-category"
@@ -66,12 +75,12 @@ function ExpenseForm({ onAddExpense }) {
           onChange={(event) => setExpenseCategory(event.target.value)}
         >
           <option value="">Select a category</option>
-          <option value="Food">Food</option>
-          <option value="Transportation">Transportation</option>
-          <option value="Entertainment">Entertainment</option>
-          <option value="Bill">Bill</option>
-          <option value="Shopping">Shopping</option>
-          <option value="Other">Other</option>
+
+          {categories.map((category) => (
+            <option key={category} value={category}>
+              {category}
+            </option>
+          ))}
         </select>
       </div>
 
